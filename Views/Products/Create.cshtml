@@ -1,17 +1,44 @@
-@model EFCoreDemo.Models.Product
+@model EFCoreDemo.ViewModels.ProductCreateVM
+
+@{
+    var categories = ViewData["Categories"] as IEnumerable<EFCoreDemo.ViewModels.CategoryListVM>;
+}
 
 <h1>Create Product</h1>
 
 <form asp-action="Create">
+    <div>
+        <label asp-for="CategoryId">Category</label>
+        <select asp-for="CategoryId" class="form-control">
+            <option value="">-- Select Category --</option>
+
+            @foreach (var product in categories)
+            {
+                <option value="@product.Id">@product.Name</option>
+            }
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+
     <div class="form-group">
         <label asp-for="Name"></label>
         <input asp-for="Name" class="form-control" />
         <span asp-validation-for="Name" class="text-danger"></span>
     </div>
+
     <div class="form-group">
         <label asp-for="Price"></label>
         <input asp-for="Price" class="form-control" />
         <span asp-validation-for="Price" class="text-danger"></span>
     </div>
-    <button type="submit" class="btn btn-primary">Create</button>
+
+    <div class="form-group">
+        <label asp-for="Quantity"></label>
+        <input asp-for="Quantity" class="form-control" />
+        <span asp-validation-for="Quantity" class="text-danger"></span>
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-primary btn-sm">Create</button>
+    <a asp-action="Index" class="btn btn-secondary btn-sm">Cancel</a>
 </form>
